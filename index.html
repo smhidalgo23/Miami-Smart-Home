@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miami Smart Home Solutions — Free Quote</title>
+<style>
+  :root {
+    --primary: #0e7490;
+    --primary-dark: #0a5a6e;
+    --accent: #f59e0b;
+    --bg: #f0fdfa;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 12px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0e7490 0%, #065f73 50%, #0a3d5c 100%);
+    color: #fff;
+    padding: 60px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0; right: 0;
+    height: 48px;
+    background: var(--bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; margin-bottom: 8px; }
+  .hero p { font-size: 1.1rem; opacity: .9; max-width: 520px; margin: 0 auto 20px; }
+  .badge { display: inline-block; background: var(--accent); color: #1e293b; font-weight: 700; font-size: .85rem; padding: 6px 16px; border-radius: 20px; }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .steps-bar { display: flex; justify-content: center; gap: 8px; padding: 32px 0 24px; }
+  .step-dot { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; background: var(--border); color: var(--muted); transition: .3s; }
+  .step-dot.active { background: var(--primary); color: #fff; }
+  .step-dot.done { background: #10b981; color: #fff; }
+
+  /* CARDS */
+  .panel { background: var(--card); border-radius: var(--radius); box-shadow: 0 1px 3px rgba(0,0,0,.08); padding: 32px 28px; margin-bottom: 24px; }
+  .panel h2 { font-size: 1.35rem; margin-bottom: 6px; }
+  .panel .sub { color: var(--muted); font-size: .95rem; margin-bottom: 20px; }
+
+  /* SERVICE GRID */
+  .services { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .svc-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: .2s;
+    position: relative;
+  }
+  .svc-card:hover { border-color: var(--primary); background: #f0fdfa; }
+  .svc-card.selected { border-color: var(--primary); background: #ecfdf5; }
+  .svc-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 12px; right: 14px;
+    background: var(--primary);
+    color: #fff;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; font-weight: 700;
+  }
+  .svc-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .svc-card h3 { font-size: 1rem; margin-bottom: 4px; }
+  .svc-card p { font-size: .85rem; color: var(--muted); margin-bottom: 8px; }
+  .svc-price { font-weight: 700; color: var(--primary); font-size: .95rem; }
+
+  /* SIZE SELECTOR */
+  .size-options { display: flex; gap: 12px; flex-wrap: wrap; }
+  .size-btn {
+    flex: 1; min-width: 120px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    transition: .2s;
+  }
+  .size-btn:hover { border-color: var(--primary); }
+  .size-btn.selected { border-color: var(--primary); background: #ecfdf5; }
+  .size-btn strong { display: block; font-size: 1rem; }
+  .size-btn span { font-size: .8rem; color: var(--muted); }
+
+  /* ESTIMATE BAR */
+  .estimate-bar {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .estimate-bar .label { font-size: .9rem; opacity: .85; }
+  .estimate-bar .amount { font-size: 1.8rem; font-weight: 800; }
+  .estimate-bar .note { font-size: .75rem; opacity: .7; }
+
+  /* FORM */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  label.field { display: block; }
+  label.field span { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: .95rem;
+    font-family: inherit;
+    transition: .2s;
+    background: #fff;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14,116,144,.12); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 2px solid var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #1e293b; }
+  .btn-accent:hover { background: #d97706; }
+  .btn-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+  /* TRUST */
+  .trust { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; padding: 16px 0 40px; }
+  .trust-item { text-align: center; font-size: .85rem; color: var(--muted); }
+  .trust-item strong { display: block; font-size: 1.1rem; color: var(--text); }
+
+  /* SUCCESS */
+  .success-screen { text-align: center; padding: 48px 24px; }
+  .success-screen .check { font-size: 3.5rem; margin-bottom: 12px; }
+  .success-screen h2 { font-size: 1.6rem; margin-bottom: 8px; color: #10b981; }
+  .success-screen p { color: var(--muted); max-width: 440px; margin: 0 auto 24px; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 16px 36px; }
+    .panel { padding: 24px 18px; }
+    .estimate-bar { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">Serving Greater Miami & South Florida</div>
+  <h1>Smart Home Solutions</h1>
+  <p>Get an instant estimate for your dream smart home. Select your services, tell us about your home, and we'll prepare a custom quote.</p>
+</div>
+
+<div class="container">
+
+  <!-- STEP INDICATORS -->
+  <div class="steps-bar">
+    <div class="step-dot active" id="dot1">1</div>
+    <div class="step-dot" id="dot2">2</div>
+    <div class="step-dot" id="dot3">3</div>
+  </div>
+
+  <!-- ESTIMATE BAR -->
+  <div class="estimate-bar">
+    <div>
+      <div class="label">Your Estimated Investment</div>
+      <div class="amount" id="totalEstimate">$0</div>
+      <div class="note">Final price after in-home consultation</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="label">Services Selected</div>
+      <div class="amount" id="serviceCount">0</div>
+    </div>
+  </div>
+
+  <!-- STEP 1: SERVICES -->
+  <div id="step1">
+    <div class="panel">
+      <h2>Choose Your Services</h2>
+      <p class="sub">Select all that interest you — bundle and save up to 15%.</p>
+      <div class="services" id="serviceGrid"></div>
+    </div>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="goStep(2)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: HOME DETAILS -->
+  <div id="step2" class="hidden">
+    <div class="panel">
+      <h2>Tell Us About Your Home</h2>
+      <p class="sub">This helps us tailor the estimate to your property.</p>
+
+      <p style="font-weight:600; margin-bottom:12px;">Home Size</p>
+      <div class="size-options" id="sizeOptions">
+        <div class="size-btn" data-mult="0.8" onclick="pickSize(this)">
+          <strong>Under 1,500 sq ft</strong><span>Condo / Apartment</span>
+        </div>
+        <div class="size-btn selected" data-mult="1" onclick="pickSize(this)">
+          <strong>1,500 – 3,000 sq ft</strong><span>Typical Home</span>
+        </div>
+        <div class="size-btn" data-mult="1.4" onclick="pickSize(this)">
+          <strong>3,000 – 5,000 sq ft</strong><span>Large Home</span>
+        </div>
+        <div class="size-btn" data-mult="1.9" onclick="pickSize(this)">
+          <strong>5,000+ sq ft</strong><span>Estate / Luxury</span>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;">
+        <label class="field">
+          <span>Property Type</span>
+          <select id="propType">
+            <option>Single Family Home</option>
+            <option>Condo / Apartment</option>
+            <option>Townhouse</option>
+            <option>New Construction</option>
+            <option>Commercial Property</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="margin-top:16px;">
+        <label class="field">
+          <span>Miami Neighborhood / Zip Code</span>
+          <input type="text" id="neighborhood" placeholder="e.g. Coral Gables, 33133">
+        </label>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goStep(1)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="goStep(3)">Get My Free Quote &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: CONTACT FORM -->
+  <div id="step3" class="hidden">
+    <div class="panel">
+      <h2>Almost There!</h2>
+      <p class="sub">Enter your details and we'll send a detailed proposal within 24 hours.</p>
+      <form id="leadForm" onsubmit="submitLead(event)">
+        <div class="form-grid">
+          <label class="field">
+            <span>First Name *</span>
+            <input type="text" id="fname" required>
+          </label>
+          <label class="field">
+            <span>Last Name *</span>
+            <input type="text" id="lname" required>
+          </label>
+          <label class="field">
+            <span>Email *</span>
+            <input type="email" id="email" required>
+          </label>
+          <label class="field">
+            <span>Phone *</span>
+            <input type="tel" id="phone" required placeholder="(305) 555-1234">
+          </label>
+          <label class="field full">
+            <span>Best Time to Contact</span>
+            <select id="contactTime">
+              <option>Morning (9am – 12pm)</option>
+              <option>Afternoon (12pm – 5pm)</option>
+              <option>Evening (5pm – 8pm)</option>
+              <option>Anytime</option>
+            </select>
+          </label>
+          <label class="field full">
+            <span>Anything else we should know?</span>
+            <textarea id="notes" placeholder="Existing smart devices, timeline, special requests..."></textarea>
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" onclick="goStep(2)">&larr; Back</button>
+          <button type="submit" class="btn btn-accent">Submit &amp; Get My Quote</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="stepSuccess" class="hidden">
+    <div class="panel success-screen">
+      <div class="check">&#10003;</div>
+      <h2>You're All Set!</h2>
+      <p>Thanks for your interest in a smarter home. A Miami Smart Home specialist will reach out within 24 hours with your personalized proposal.</p>
+      <div style="background:#f0fdfa; border-radius:8px; padding:16px; margin-bottom:20px; text-align:left; max-width:400px; margin-left:auto; margin-right:auto;">
+        <strong>Your Estimate:</strong> <span id="finalEstimate"></span><br>
+        <strong>Services:</strong> <span id="finalServices"></span>
+      </div>
+      <button class="btn btn-primary" onclick="location.reload()">Start Over</button>
+    </div>
+  </div>
+
+  <!-- TRUST SIGNALS -->
+  <div class="trust">
+    <div class="trust-item"><strong>500+</strong>Miami Homes Automated</div>
+    <div class="trust-item"><strong>4.9★</strong>Google Rating</div>
+    <div class="trust-item"><strong>Licensed</strong>& Insured in FL</div>
+    <div class="trust-item"><strong>Free</strong>In-Home Consultation</div>
+  </div>
+
+</div>
+
+<script>
+const SERVICES = [
+  { id:'lighting', name:'Smart Lighting & Scenes', icon:'💡', desc:'Automated lighting, dimming, color scenes, and scheduling for every room.', base: 1800 },
+  { id:'shades', name:'Motorized Shades', icon:'🪟', desc:'Automated blinds and shades with daylight sensors and app control.', base: 2200 },
+  { id:'security', name:'Security System', icon:'🔒', desc:'Smart locks, motion sensors, alarm monitoring, and 24/7 alerts.', base: 2400 },
+  { id:'cameras', name:'Surveillance Cameras', icon:'📹', desc:'HD indoor/outdoor cameras with night vision, AI detection, and cloud storage.', base: 1600 },
+  { id:'climate', name:'Climate Control', icon:'❄️', desc:'Smart thermostats, zoned AC, humidity control optimized for Miami weather.', base: 1400 },
+  { id:'audio', name:'Whole-Home Audio', icon:'🔊', desc:'Multi-room speakers, outdoor audio, streaming integration.', base: 2000 },
+  { id:'theater', name:'Home Theater / Media', icon:'🎬', desc:'4K projection or large displays, surround sound, universal remote.', base: 3500 },
+  { id:'network', name:'Network & Wi-Fi', icon:'📶', desc:'Enterprise-grade mesh Wi-Fi, structured wiring, and network rack.', base: 1200 },
+  { id:'integration', name:'Whole-Home Integration', icon:'🏠', desc:'Central hub tying all systems together — voice, app, and touchpanel control.', base: 2800 }
+];
+
+let selectedServices = new Set();
+let sizeMult = 1;
+
+// Build service cards
+const grid = document.getElementById('serviceGrid');
+SERVICES.forEach(s => {
+  const card = document.createElement('div');
+  card.className = 'svc-card';
+  card.dataset.id = s.id;
+  card.innerHTML = `
+    <div class="svc-icon">${s.icon}</div>
+    <h3>${s.name}</h3>
+    <p>${s.desc}</p>
+    <div class="svc-price">From $${s.base.toLocaleString()}</div>
+  `;
+  card.onclick = () => toggleService(s.id, card);
+  grid.appendChild(card);
+});
+
+function toggleService(id, card) {
+  if (selectedServices.has(id)) {
+    selectedServices.delete(id);
+    card.classList.remove('selected');
+  } else {
+    selectedServices.add(id);
+    card.classList.add('selected');
+  }
+  updateEstimate();
+}
+
+function pickSize(el) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  sizeMult = parseFloat(el.dataset.mult);
+  updateEstimate();
+}
+
+function updateEstimate() {
+  let base = 0;
+  SERVICES.forEach(s => { if (selectedServices.has(s.id)) base += s.base; });
+  // Bundle discount
+  const count = selectedServices.size;
+  let discount = count >= 5 ? 0.15 : count >= 3 ? 0.10 : count >= 2 ? 0.05 : 0;
+  let total = Math.round(base * sizeMult * (1 - discount));
+  document.getElementById('totalEstimate').textContent = total > 0 ? `$${total.toLocaleString()} – $${Math.round(total * 1.35).toLocaleString()}` : '$0';
+  document.getElementById('serviceCount').textContent = count;
+}
+
+function goStep(n) {
+  if (n === 2 && selectedServices.size === 0) {
+    alert('Please select at least one service.');
+    return;
+  }
+  ['step1','step2','step3','stepSuccess'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('step' + n).classList.remove('hidden');
+  [1,2,3].forEach(i => {
+    const dot = document.getElementById('dot' + i);
+    dot.classList.remove('active','done');
+    if (i < n) dot.classList.add('done');
+    if (i === n) dot.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function submitLead(e) {
+  e.preventDefault();
+  const lead = {
+    name: document.getElementById('fname').value + ' ' + document.getElementById('lname').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    contactTime: document.getElementById('contactTime').value,
+    notes: document.getElementById('notes').value,
+    neighborhood: document.getElementById('neighborhood').value,
+    propertyType: document.getElementById('propType').value,
+    services: [...selectedServices],
+    estimate: document.getElementById('totalEstimate').textContent,
+    submitted: new Date().toISOString()
+  };
+  // In production, POST to your backend here
+  console.log('LEAD CAPTURED:', JSON.stringify(lead, null, 2));
+
+  // Show success
+  document.getElementById('finalEstimate').textContent = lead.estimate;
+  document.getElementById('finalServices').textContent = lead.services.map(id => SERVICES.find(s=>s.id===id).name).join(', ');
+  ['step1','step2','step3'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('stepSuccess').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+updateEstimate();
+</script>
+</body>
+</html>
